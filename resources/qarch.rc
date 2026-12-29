@@ -1,0 +1,37 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <winver.h>
+#include "qarch_version.h"
+
+#define IDI_QARCH_APP 1
+
+IDI_QARCH_APP ICON "qarch.ico"
+1 24 "qarch.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION QARCH_RC_VERSION
+PRODUCTVERSION QARCH_RC_VERSION
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0x0L
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Qarch Project"
+            VALUE "FileDescription", "Qarch"
+            VALUE "FileVersion", QARCH_RC_VERSION_STR
+            VALUE "InternalName", "QarchDesktop"
+            VALUE "OriginalFilename", "QarchDesktop.exe"
+            VALUE "ProductName", "Qarch"
+            VALUE "ProductVersion", QARCH_RC_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

@@ -1,0 +1,37 @@
+# Build artifacts
+/build/
+/build2/
+/dist/
+*.obj
+*.o
+*.a
+*.lib
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.bak
+Thumbs.db
+.DS_Store
+
+/release/
+
+# Local workspace metadata and previews
+/.devura/
+/generated/
+/docs/rea-evidence/
+/docs/THRONE_RE_REPORT.md
+
+# Private runtime state
+.env
+.env.*
+*.log
+/settings.json
+/profiles.json
+/cpanel/data/
+
+# Bundled dependencies are attached to GitHub Releases as Qarch-build-dependencies.zip
+/runtime/*.exe
+/runtime/*.dll
+/assets/fonts/AppleColorEmoji.ttf
