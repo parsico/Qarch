@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 <p align="center"><img src="resources/qarch_brand.svg" width="68" alt="لوگوی قارچ Qarch"></p>
 
 <h1 align="center">قارچ — کلاینت پروکسی و تونل برای ویندوز</h1>
@@ -118,3 +120,5 @@ powershell -File scripts/build_installer.ps1
 گزارش باگ و Pull Request مرتبط پذیرفته می‌شود. رفتار مورد انتظار، تغییر پیشنهادی و نتیجهٔ بررسی‌های مرتبط را توضیح دهید. برای تغییرات رابط، تصویر با دادهٔ نمایشی بگذارید.
 
 مجوز و اعلان‌های وابستگی‌ها از جمله [CUI](third_party/CUI/LICENSE)، [PlutoSVG](third_party/plutosvg/LICENSE)، [PlutoVG](third_party/plutosvg/plutovg/LICENSE)، [Iconsax](assets/iconsax/LICENSE) و [flag-icons](assets/flag-icons-LICENSE) در مسیرهای خودشان حفظ شده‌اند. پیش از بازتوزیع اجزای همراه، شرایط مربوط را بررسی کنید. این راهنما مجوز جدیدی برای پروژه تعیین نمی‌کند.
+
+</div>
