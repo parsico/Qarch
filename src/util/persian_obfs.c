@@ -240,10 +240,10 @@ bool qarch_build_deep_link(const char *data, char *out_url, size_t out_cap) {
 
 bool qarch_parse_deep_link(const char *deep_url, char *out_data, size_t out_cap) {
     if (!deep_url || !out_data || out_cap == 0) return false;
-    if (_strnicmp(deep_url, "qarch://", 8) != 0) return false;
+    if (!q_starts_with_ci(deep_url, "qarch://")) return false;
 
     const char *p = deep_url + 8;
-    if (_strnicmp(p, "import?data=", 12) == 0) {
+    if (q_starts_with_ci(p, "import?data=")) {
         p += 12;
     } else if (strncmp(p, "?data=", 6) == 0) {
         p += 6;

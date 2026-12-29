@@ -595,7 +595,7 @@ bool qlink_parse_single(const char *uri_in, QProfile *out, char *out_err, size_t
     }
 
     /* Check for qarch:// deep-link */
-    if (_strnicmp(uri, "qarch://", 8) == 0) {
+    if (q_starts_with_ci(uri, "qarch://")) {
         char ddata[8192] = "";
         if (qarch_parse_deep_link(uri, ddata, sizeof(ddata))) {
             free(uri);
@@ -2134,8 +2134,8 @@ bool qlink_subscription_url(const char *text,char *out_url,size_t cap) {
     while(isspace((unsigned char)*text)) text++;
     size_t n=strlen(text); while(n && isspace((unsigned char)text[n-1])) n--;
     if(n<8 || n>=cap) return false;
-    bool https=n>=8 && _strnicmp(text,"https://",8)==0;
-    if(!https && _strnicmp(text,"http://",7)!=0) return false;
+    bool https=n>=8 && q_starts_with_ci(text,"https://");
+    if(!https && !q_starts_with_ci(text,"http://")) return false;
     const char *host=text+(https ? 8 : 7);
     const char *end=text+n;
     if(host>=end) return false;

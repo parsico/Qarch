@@ -20,6 +20,15 @@ final class ConfigurationTests: XCTestCase {
   let encoded = Data((link+"\n"+link.replacingOccurrences(of:"Example",with:"Second")).utf8).base64EncodedString()
   XCTAssertEqual(try Profile.parse(encoded).count,2)
  }
+ func testDeepLinkImportIsCaseInsensitive() throws {
+  let encoded = try XCTUnwrap(link.addingPercentEncoding(withAllowedCharacters: .alphanumerics))
+  for prefix in ["qarch://import?data=", "QARCH://IMPORT?DATA=", "qarch://?data=", "qarch://"] {
+   let profiles = try Profile.parse(prefix + encoded)
+   XCTAssertEqual(profiles.count, 1)
+   XCTAssertEqual(profiles.first?.name, "Example")
+  }
+  XCTAssertThrowsError(try Profile.parse("qarch:/import?data=" + encoded))
+ }
  func testInvalidInputIsRejected() {
   XCTAssertThrowsError(try Profile.parse("not a server link"))
  }

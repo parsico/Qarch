@@ -359,7 +359,7 @@ static bool match_semicolon_exe_list(const char *list, const char *exe_name, con
         while (*end && *end != ';' && *end != ',') end++;
         size_t len = (size_t)(end - p);
         while (len > 0 && (p[len - 1] == ' ' || p[len - 1] == '\t')) len--;
-        if (len > 0 && strlen(base) == len && _strnicmp(p, base, len) == 0) {
+        if (len > 0 && strlen(base) == len && q_starts_with_ci(p, base)) {
             return true;
         }
         p = (*end) ? end + 1 : end;
@@ -375,14 +375,14 @@ static bool match_dest_rule(const QSplitDestRule *r, const char *dest) {
             const char *suf = pat + 1; /* ".example.com" */
             size_t dlen = strlen(dest);
             size_t slen = strlen(suf);
-            if (dlen > slen && _stricmp(dest + dlen - slen, suf) == 0) return true;
-            if (_stricmp(dest, pat + 2) == 0) return true;
+            if (dlen > slen && q_strieq(dest + dlen - slen, suf)) return true;
+            if (q_strieq(dest, pat + 2)) return true;
             return false;
         }
         size_t dlen = strlen(dest);
         size_t plen = strlen(pat);
-        if (_stricmp(dest, pat) == 0) return true;
-        if (dlen > plen && dest[dlen - plen - 1] == '.' && _stricmp(dest + dlen - plen, pat) == 0) return true;
+        if (q_strieq(dest, pat)) return true;
+        if (dlen > plen && dest[dlen - plen - 1] == '.' && q_strieq(dest + dlen - plen, pat)) return true;
         return false;
     }
     return q_strieq(r->value, dest);
