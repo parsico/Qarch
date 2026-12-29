@@ -1,6 +1,6 @@
 <p align="center"><img src="resources/qarch_brand.svg" width="68" alt="Qarch logo"></p>
 
-<h1 align="center">Qarch — Proxy &amp; TUN Client</h1>
+<h1 align="center">Qarch - Proxy &amp; TUN Client</h1>
 
 <p align="center">A native C99 desktop client for managing proxy profiles, tunnel connections and network rules in one compact interface.</p>
 
