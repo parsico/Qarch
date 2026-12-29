@@ -1,0 +1,3 @@
+# Preserve existing file bytes across Windows and release publication.
+# Sources currently contain both LF and CRLF line endings.
+* -text
