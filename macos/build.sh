@@ -7,7 +7,7 @@ report_failure() {
   local status=$? line=$1
   echo "::error file=macos/build.sh,line=$line::Build failed (exit $status)"
   if [[ -f .devura/macos-build.log ]]; then
-    tail -50 .devura/macos-build.log | grep -Ei 'error:|failed|fatal|exception|not found|denied|invalid|cannot|undefined' | head -12 | cut -c1-400 | sed 's/%/%25/g;s/^/::error::/' || true
+    tail -50 .devura/macos-build.log | grep -Eiv '^::error|^Test Case .* (passed|started)' | grep -Ei 'error:|failed|fatal|exception|not found|denied|invalid|cannot|undefined' | head -12 | cut -c1-400 | sed 's/%/%25/g;s/^/::error::/' || true
   fi
   exit "$status"
 }
@@ -56,8 +56,18 @@ iconutil -c icns "$WORK/Qarch.iconset" -o "$APP/Contents/Resources/Qarch.icns"
 codesign --force --sign - "$APP/Contents/Helpers/QarchCore"
 codesign --force --deep --sign - "$APP"
 codesign --verify --deep --strict "$APP"
-lipo -verify_arch arm64 x86_64 "$APP/Contents/MacOS/Qarch"
-lipo -verify_arch arm64 x86_64 "$APP/Contents/Helpers/QarchCore"
+verify_universal() {
+  local arch archs
+  archs=$(lipo -archs "$1")
+  for arch in arm64 x86_64; do
+    if [[ " $archs " != *" $arch "* ]]; then
+      echo "error: $1 missing $arch (found $archs)" >&2
+      return 1
+    fi
+  done
+}
+verify_universal "$APP/Contents/MacOS/Qarch"
+verify_universal "$APP/Contents/Helpers/QarchCore"
 "$APP/Contents/Helpers/QarchCore" --version
 "$APP/Contents/MacOS/Qarch" --snapshot "$WORK/previews"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUT/Qarch-macOS-universal-1.1.1-preview.1.zip"
