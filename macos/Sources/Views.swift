@@ -211,8 +211,7 @@ struct ContentView: View {
      Button("Restore system proxy") { Task { await store.recover() } }
      Text("Backups contain server credentials. Store them privately.").font(.caption).foregroundStyle(.secondary)
     }
-    Text("Native macOS preview · sing-box 1.14.12
-Windows-only WFP and Wi-Fi sharing are not available on macOS.").font(.caption).foregroundStyle(.secondary)
+    Text("Native macOS preview · sing-box 1.14.12\nWindows-only WFP and Wi-Fi sharing are not available on macOS.").font(.caption).foregroundStyle(.secondary)
    }.padding(20)
   }
  }

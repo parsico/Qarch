@@ -27,7 +27,7 @@
 | Platform | Availability | Download |
 | --- | --- | --- |
 | Windows x64 | Installer available | [Latest stable release](https://github.com/parsico/Qarch/releases/latest) |
-| macOS | Not supported yet | No macOS build is published |
+| macOS 13+ | Native preview | [Build and usage](macos/README.md) |
 
 The Windows installer bundles the runtime dependencies. Qarch is a client: **bring your own server configuration or subscription**. It does not include a VPN service or free servers.
 
@@ -120,7 +120,7 @@ No. Supply your own compatible server configuration or subscription.
 
 **Is there a Mac version?**
 
-Not yet. The current application depends on Windows networking, IPC and privilege handling. There is no macOS installer in the current release.
+The [macOS preview](macos/README.md) supports Apple Silicon and Intel Macs in proxy mode. The preview is ad-hoc signed and has no Apple notarization.
 
 **Does the compact layout mean this is a mobile app?**
 
