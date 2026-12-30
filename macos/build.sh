@@ -2,6 +2,16 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
+# Surface the failing step even when the full Actions log requires sign-in.
+report_failure() {
+  local status=$? line=$1
+  echo "::error file=macos/build.sh,line=$line::Build failed (exit $status)"
+  if [[ -f .devura/macos-build.log ]]; then
+    tail -50 .devura/macos-build.log | grep -Ei 'error:|failed|fatal|exception|not found|denied|invalid|cannot|undefined' | head -12 | cut -c1-400 | sed 's/%/%25/g;s/^/::error::/' || true
+  fi
+  exit "$status"
+}
+if [[ "${GITHUB_ACTIONS:-}" == true ]]; then trap 'report_failure $LINENO' ERR; fi
 OUT="$ROOT/dist/macos"
 WORK="$ROOT/.devura/macos-build"
 TAGS=with_quic,with_utls,with_wireguard
