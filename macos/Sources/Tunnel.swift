@@ -51,6 +51,7 @@ enum TunnelConfig {
   cleanup() {
     if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null || true; wait "$child" || true; fi
     /bin/rm -f "$dir/core" "$dir/config" "$dir/status"
+    /bin/rmdir "$dir/active" 2>/dev/null || true
     /bin/rmdir "$dir"
   }
   trap cleanup EXIT
@@ -60,12 +61,27 @@ enum TunnelConfig {
   [ "$hash" = '\(digest)' ] || exit 2
   /bin/chmod 700 "$dir/core"
   /bin/echo '\(data.base64EncodedString())' | /usr/bin/base64 -D > "$dir/config"
-  alive() { [ -d qarch-live-\(id) ] && kill -0 \(parent) && kill -0 \(relay); }
-  alive || exit 3
-  "$dir/core" run --config "$dir/config" > "$dir/status" &
-  child=$!
   /bin/chmod 711 "$dir"
-  while alive && kill -0 "$child"; do /bin/sleep 0.5; done
+  live=qarch-live-\(id)
+  alive() { [ -d "$live" ] && kill -0 \(parent); }
+  while alive; do
+    if [ ! -L "$live/request" ]; then /bin/sleep 0.4; continue; fi
+    /bin/mkdir "$dir/active"
+    pid=$(/usr/bin/readlink "$live/request" || true)
+    case "$pid" in
+      ''|*[!0-9]*|???????????*) ;;
+      *) if [ "$pid" -gt 1 ] && kill -0 "$pid"; then
+        "$dir/core" run --config "$dir/config" > "$dir/status" &
+        child=$!
+        while alive && [ -L "$live/request" ] && kill -0 "$pid" && kill -0 "$child"; do /bin/sleep 0.3; done
+        if [ -L "$live/request" ]; then exit 4; fi
+        kill -TERM "$child" 2>/dev/null || true
+        wait "$child" || true
+        child=''
+      fi ;;
+    esac
+    /bin/rmdir "$dir/active"
+  done
   """
   let script = "cd / || exit 1; /bin/sh -c " + quote(supervisor) + " </dev/null >/dev/null 2>&1 &"
   let literal = script.replacingOccurrences(of:"\\",with:"\\\\").replacingOccurrences(of:"\"",with:"\\\"").replacingOccurrences(of:"\n",with:"\\n")
@@ -101,6 +117,14 @@ struct Traffic {
 
 @MainActor final class Tunnel {
  private var session:String?
+ private var authorized:(id:String, config:Data)?
+ private func active(_ id:String) -> Bool {
+  files.fileExists(atPath:"/private/tmp/qarch-vpn-"+id+"/active")
+ }
+ func releaseAuthorization() {
+  if let id = authorized?.id { try? files.removeItem(atPath:marker(id)) }
+  authorized = nil
+ }
  private var monitor:Task<Void,Never>?
  private let files = FileManager.default
  private func marker(_ id:String) -> String { "/private/tmp/qarch-live-"+id }
@@ -109,17 +133,31 @@ struct Traffic {
   guard session == nil, Traffic.current() == nil else { throw QarchError("A tunnel already uses the Qarch address") }
   let data = try TunnelConfig.make(port:port,quad9:quad9,interface:interface,direct:direct,blocked:blocked)
   _ = try await command(core.path,["check","--config","/dev/stdin"],input:data)
-  let id = UUID().uuidString
-  let digest = Bundle.main.object(forInfoDictionaryKey:"QarchCoreSHA256") as? String ?? ""
+  guard relay > 1 else { throw QarchError("Invalid relay") }
+  let id:String
+  if let previous = authorized, previous.config == data, running(previous.id), !active(previous.id) {
+   id = previous.id
+  } else {
+   releaseAuthorization()
+   id = UUID().uuidString
+   let digest = Bundle.main.object(forInfoDictionaryKey:"QarchCoreSHA256") as? String ?? ""
   let script = try TunnelConfig.launch(core:core.path,digest:digest,data:data,id:id,parent:getpid(),relay:relay)
   try files.createDirectory(atPath:marker(id),withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
+   authorized = (id,data)
+   session = id
+   do { _ = try await command("/usr/bin/osascript",["-"],input:Data(script.utf8)) }
+   catch {
+    releaseAuthorization()
+    throw QarchError("macOS did not authorize VPN setup. Approve the administrator prompt to use TUN.")
+   }
+   guard session == id else { releaseAuthorization(); throw CancellationError() }
+  }
   session = id
-  do { _ = try await command("/usr/bin/osascript",["-"],input:Data(script.utf8)) }
-  catch { throw QarchError("macOS did not authorize VPN setup. Approve the administrator prompt to use TUN.") }
+  try files.createSymbolicLink(atPath:marker(id)+"/request",withDestinationPath:String(relay))
   for _ in 0..<60 {
    guard session == id else { throw CancellationError() }
    try await Task.sleep(nanoseconds:200_000_000)
-   if running(id), let traffic = Traffic.current(),
+   if active(id), let traffic = Traffic.current(),
       (try? await TunnelConfig.route("1.1.1.1")) == traffic.name,
       (try? await TunnelConfig.route("2001:4860:4860::8888")) == traffic.name {
     guard session == id else { throw CancellationError() }
@@ -129,7 +167,7 @@ struct Traffic {
      while !Task.isCancelled {
       try? await Task.sleep(nanoseconds:1_000_000_000)
       guard let self, self.session == id else { return }
-      guard self.running(id), let sample = Traffic.current(), sample.name == traffic.name else { update(nil); return }
+      guard self.active(id), let sample = Traffic.current(), sample.name == traffic.name else { update(nil); return }
       ticks += 1
       if ticks % 10 == 0 {
        let v4 = try? await TunnelConfig.route("1.1.1.1")
@@ -149,9 +187,10 @@ struct Traffic {
   monitor?.cancel(); monitor = nil
   guard let id = session else { return }
   session = nil
-  try? files.removeItem(atPath:marker(id))
+  do { try files.removeItem(atPath:marker(id)+"/request") }
+  catch { releaseAuthorization() }
   for _ in 0..<100 {
-   if !running(id) { return }
+   if !active(id) { return }
    try? await Task.sleep(nanoseconds:100_000_000)
   }
  }

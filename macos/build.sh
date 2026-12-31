@@ -78,7 +78,7 @@ verify_universal "$APP/Contents/MacOS/Qarch"
 verify_universal "$APP/Contents/Helpers/QarchCore"
 "$APP/Contents/Helpers/QarchCore" --version
 "$APP/Contents/MacOS/Qarch" --snapshot "$WORK/previews"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUT/Qarch-macOS-universal-1.1.1-macos.6.zip"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUT/Qarch-macOS-universal-1.1.1-macos.7.zip"
 ditto -c -k --keepParent "$WORK/previews" "$OUT/Qarch-macOS-preview-images.zip"
 cp "$WORK/previews/macOS-dark-0.png" "$OUT/Qarch-macOS-preview.png"
 (cd "$OUT" && shasum -a 256 *.zip *.tar.gz > SHA256SUMS-macOS.txt)

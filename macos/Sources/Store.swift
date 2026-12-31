@@ -9,7 +9,7 @@ import Network
  @Published var updateURL: URL?; @Published var recovery = false
  let xray = XrayProcess()
  let core = CoreProcess(); let proxy = SystemProxy()
- nonisolated static let version = "1.1.1-macos.6"
+ nonisolated static let version = "1.1.1-macos.7"
  @Published var sockets:[String] = []
  @Published var shareAddress:String?
  @Published var sharePassword:String?
@@ -29,6 +29,7 @@ import Network
   closing = true
   while busy { try? await Task.sleep(nanoseconds:100_000_000) }
   await disconnect()
+  tunnel.releaseAuthorization()
  }
  private var persistence = true
  init(preview: Bool = false) {

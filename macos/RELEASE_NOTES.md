@@ -1,8 +1,12 @@
-# Qarch for macOS 1.1.1-macos.6
+# Qarch for macOS 1.1.1-macos.7
 
-[Download the universal ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip) for macOS 13 or later on Apple Silicon and Intel. Bring your own server or subscription.
+[Download the universal ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.7/Qarch-macOS-universal-1.1.1-macos.7.zip) for macOS 13 or later on Apple Silicon and Intel. Bring your own server or subscription.
 
-## Changes since macos.1
+## What's new in macos.7
+
+Switching servers or reconnecting can reuse TUN authorization while Qarch stays open and the tunnel configuration stays the same. Disconnect stops the tunnel. Quit ends the helper. Changes to routing or DNS may require approval again. System Proxy now uses macOS network preferences directly. Qarch does not save your password.
+
+## Features carried over from macos.6
 
 - Choose Local for apps configured to use HTTP/SOCKS on 127.0.0.1:2080, System Proxy for apps that follow macOS proxy settings, or TUN VPN for IPv4 and IPv6 routing with encrypted DNS.
 - Xray 26.12.22 handles VLESS, VMess, Trojan and Shadowsocks links. QarchCore (sing-box 1.14.12) handles TUN, routing and other supported protocols including WireGuard, Hysteria2 and TUIC.
@@ -23,8 +27,10 @@ No kill switch or automatic Wi-Fi hotspot. Traffic can resume outside the VPN if
 
 ## راهنمای فارسی
 
+در این نسخه، هنگام تعویض سرور یا اتصال دوباره، تا وقتی برنامه باز و تنظیمات تونل ثابت باشد، Qarch می‌تواند از مجوز قبلی استفاده کند. قطع اتصال تونل را متوقف می‌کند و خروج کامل از برنامه فرایند کمکی را می‌بندد. تغییر DNS یا مسیریابی ممکن است دوباره مجوز بخواهد. رمز مک ذخیره نمی‌شود.
+
 این بسته برای مک‌های اینتل و اپل سیلیکون با macOS 13 به بالا است. پس از بررسی هش، نسخهٔ قبلی را ببندید، فایل را از حالت فشرده خارج کنید و Qarch را به Applications ببرید. امضای برنامه محلی است و تأیید رسمی اپل ندارد.
 
 در Profiles لینک اشتراک خود را وارد کنید و Sync را بزنید. برای برنامه‌ای که پراکسی آن را دستی تنظیم کرده‌اید Local، برای برنامه‌های تابع تنظیمات مک System Proxy و برای مسیریابی سراسری TUN VPN را انتخاب کنید. پیش از فعال کردن TUN سایر VPNها را قطع کنید. برنامه سرور رایگان، قطع‌کن اضطراری اینترنت یا هات‌اسپات خودکار ندارد. با قطع تونل، ترافیک ممکن است از اینترنت عادی عبور کند.
 
-**SHA-256** `7e51353311053f1c4a14f4eb6396a02228fe40f2649af10b6c4a4cb385194abc`
+**SHA-256** `c28bea9ca2927681deef6e5bdb498998095c4f693a03acd7574aac134c3731ee`

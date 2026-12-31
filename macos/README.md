@@ -1,11 +1,11 @@
-# Qarch for macOS — 1.1.1-macos.6
+# Qarch for macOS — 1.1.1-macos.7
 
 A native macOS 13+ application with a universal Apple Silicon and Intel binary.
-[Download the universal ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip) · [Release notes](RELEASE_NOTES.md)
+[Download the universal ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.7/Qarch-macOS-universal-1.1.1-macos.7.zip) · [Release notes](RELEASE_NOTES.md)
 
 ## Install
 
-Extract Qarch-macOS-universal-1.1.1-macos.6.zip and move Qarch.app into Applications. The application is ad-hoc signed,
+Extract Qarch-macOS-universal-1.1.1-macos.7.zip and move Qarch.app into Applications. The application is ad-hoc signed,
 not Apple Developer ID signed or notarized. macOS may require explicit approval
 in System Settings > Privacy & Security. No Apple security settings are changed
 by the app or installer. Review the source before approving an administrator prompt.
@@ -43,6 +43,10 @@ Only the user process reads profiles. Server bootstrap uses direct DNS over HTTP
 on the original interface. Captured DNS uses the relay with Cloudflare or Quad9.
 The app checks both routes and repeats the HTTPS request through system routing.
 Disconnect and reconnect after changing networks.
+While Qarch stays open, a helper can restart the same tunnel configuration
+without another prompt. Disconnect stops the tunnel. Quit ends the helper.
+Changing the tunnel settings may require approval again. System Proxy uses
+macOS network authorization. Qarch never stores the administrator password.
 
 ## Included
 

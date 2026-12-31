@@ -1,4 +1,6 @@
 import Foundation
+import SystemConfiguration
+import Security
 
 struct ProxySetting: Codable {
  var service: String; var kind: String; var host: String; var port: Int; var enabled: Bool
@@ -17,20 +19,37 @@ actor SystemProxy {
   if fields["Authenticated Proxy Enabled"] == "1" || fields["Authenticated Proxy Enabled"] == "Yes" { throw QarchError("An authenticated system proxy is configured. Use manual local proxy mode to preserve it.") }
   return ProxySetting(service:service,kind:kind,host:fields["Server"] ?? "",port:port,enabled:enabled == "Yes")
  }
- private func quote(_ value: String) -> String { "'" + value.replacingOccurrences(of:"'",with:"'\''") + "'" }
+ private var authorization:AuthorizationRef?
+ deinit { if let authorization { AuthorizationFree(authorization, []) } }
  private func apply(_ settings: [ProxySetting]) async throws {
-  var lines = ["set -e"]
-  for setting in settings {
-   let service = quote(setting.service), kind = setting.kind
-   if !setting.host.isEmpty && setting.port > 0 {
-    lines.append("/usr/sbin/networksetup -set"+kind+" "+service+" "+quote(setting.host)+" "+String(setting.port))
-   }
-   lines.append("/usr/sbin/networksetup -set"+kind+"state "+service+" "+(setting.enabled ? "on":"off"))
+  if authorization == nil {
+   guard AuthorizationCreate(nil,nil,[],&authorization) == errAuthorizationSuccess else { throw QarchError("Network authorization failed") }
   }
-  // Fixed executable and quoted arguments. The password stays inside the macOS authorization dialog.
-  let script = lines.joined(separator:"\n").replacingOccurrences(of:"\\",with:"\\\\").replacingOccurrences(of:"\"",with:"\\\"").replacingOccurrences(of:"\n",with:"\\n")
-  let apple = "do shell script \""+script+"\" with administrator privileges"
-  _ = try await command("/usr/bin/osascript",["-"],input:Data(apple.utf8))
+  guard let authorization,
+        let prefs = SCPreferencesCreateWithAuthorization(nil,"Qarch" as CFString,nil,authorization),
+        SCPreferencesLock(prefs,true) else { throw QarchError("Could not authorize network preferences") }
+  defer { SCPreferencesUnlock(prefs) }
+  guard let set = SCNetworkSetCopyCurrent(prefs),
+        let services = SCNetworkSetCopyServices(set) as? [SCNetworkService] else { throw QarchError("No active network set") }
+  for setting in settings {
+   guard ["webproxy","securewebproxy"].contains(setting.kind),
+         let service = services.first(where:{ SCNetworkServiceGetName($0) as String? == setting.service }),
+         let proxies = SCNetworkServiceCopyProtocol(service,kSCNetworkProtocolTypeProxies) else { throw QarchError("Network service changed") }
+   var values = SCNetworkProtocolGetConfiguration(proxies) as? [String:Any] ?? [:]
+   let prefix = setting.kind == "webproxy" ? "HTTP" : "HTTPS"
+   values[prefix+"Enable"] = setting.enabled ? 1 : 0
+   if setting.host.isEmpty || setting.port == 0 {
+    values.removeValue(forKey:prefix+"Proxy")
+    values.removeValue(forKey:prefix+"Port")
+   } else {
+    values[prefix+"Proxy"] = setting.host
+    values[prefix+"Port"] = setting.port
+   }
+   guard SCNetworkProtocolSetConfiguration(proxies,values as CFDictionary) else { throw QarchError("Could not set system proxy") }
+  }
+  guard SCPreferencesCommitChanges(prefs), SCPreferencesApplyChanges(prefs) else {
+   throw QarchError("Could not apply network preferences")
+  }
  }
  func enable(port: Int) async throws {
   guard !hasBackup() else { throw QarchError("Restore the previous proxy session before reconnecting") }

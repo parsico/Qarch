@@ -5,7 +5,7 @@
 <p align="center">A native Windows and macOS client for managing proxy profiles, tunnel connections and network rules in one compact interface.</p>
 
 <p align="center">
-<a href="https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe">Download for Windows</a> · <a href="https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip">Download for macOS</a> ·
+<a href="https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe">Download for Windows</a> · <a href="https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.7/Qarch-macOS-universal-1.1.1-macos.7.zip">Download for macOS</a> ·
 <a href="README.fa.md">راهنمای فارسی</a> ·
 <a href="https://github.com/parsico/Qarch/issues">Report an issue</a>
 </p>
@@ -27,7 +27,7 @@
 | Platform | Availability | Download |
 | --- | --- | --- |
 | Windows x64 | Installer available | [Windows installer](https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe) |
-| macOS 13+ | Apple Silicon + Intel | [Universal ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip) · [Setup and limitations](https://github.com/parsico/Qarch/releases/tag/v1.1.1-macos.6) |
+| macOS 13+ | Apple Silicon + Intel | [Universal ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.7/Qarch-macOS-universal-1.1.1-macos.7.zip) · [Setup and limitations](https://github.com/parsico/Qarch/releases/tag/v1.1.1-macos.7) |
 
 The Windows installer bundles the runtime dependencies. Qarch is a client: **bring your own server configuration or subscription**. It does not include a VPN service or free servers.
 

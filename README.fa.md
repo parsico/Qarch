@@ -7,7 +7,7 @@
 <p align="center">Qarch؛ مدیریت سرورها، اشتراک‌ها، اتصال TUN و مسیریابی شبکه در یک برنامهٔ بومی برای ویندوز و مک.</p>
 
 <p align="center">
-<a href="https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe">دانلود برای ویندوز</a> · <a href="https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip">دانلود برای مک</a> ·
+<a href="https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe">دانلود برای ویندوز</a> · <a href="https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.7/Qarch-macOS-universal-1.1.1-macos.7.zip">دانلود برای مک</a> ·
 <a href="README.md">English</a> ·
 <a href="https://github.com/parsico/Qarch/issues">گزارش مشکل</a>
 </p>
@@ -21,7 +21,7 @@
 | سیستم‌عامل | وضعیت | دریافت |
 | --- | --- | --- |
 | ویندوز x64 | نصب‌کننده منتشر شده است | [نصب‌کننده](https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe) |
-| macOS 13+ | Apple Silicon و Intel | [دانلود ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip) · [راهنمای نصب](https://github.com/parsico/Qarch/releases/tag/v1.1.1-macos.6) |
+| macOS 13+ | Apple Silicon و Intel | [دانلود ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.7/Qarch-macOS-universal-1.1.1-macos.7.zip) · [راهنمای نصب](https://github.com/parsico/Qarch/releases/tag/v1.1.1-macos.7) |
 
 نصب‌کنندهٔ ویندوز وابستگی‌های اجرایی را همراه دارد. **برای اتصال باید کانفیگ یا اشتراک خودتان را وارد کنید.** قارچ سرویس فروش VPN یا ارائه‌دهندهٔ سرور رایگان نیست.
 
