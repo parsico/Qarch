@@ -4,24 +4,24 @@
 
 <h1 align="center">قارچ — کلاینت پروکسی و تونل برای ویندوز</h1>
 
-<p align="center">Qarch؛ مدیریت سرورها، اشتراک‌ها، اتصال TUN و مسیریابی شبکه در یک برنامهٔ بومی و جمع‌وجور ویندوز.</p>
+<p align="center">Qarch؛ مدیریت سرورها، اشتراک‌ها، اتصال TUN و مسیریابی شبکه در یک برنامهٔ بومی برای ویندوز و مک.</p>
 
 <p align="center">
-<a href="https://github.com/parsico/Qarch/releases/latest">دانلود برای ویندوز</a> ·
+<a href="https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe">دانلود برای ویندوز</a> · <a href="https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip">دانلود برای مک</a> ·
 <a href="README.md">English</a> ·
 <a href="https://github.com/parsico/Qarch/issues">گزارش مشکل</a>
 </p>
 
 ![نمای برنامهٔ قارچ برای مدیریت اتصال پروکسی و TUN در ویندوز](docs/images/qarch-banner.png)
 
-**سرورهای شما، قوانین شما، در یک پنجرهٔ منظم.** قارچ ابزارهای اتصال، مدیریت اشتراک، بررسی پینگ و تنظیم شبکه را در یک پنجرهٔ ثابت ۴۲۰ × ۷۶۰ با تم روشن و تاریک در دسترس قرار می‌دهد. برنامه با C99 نوشته شده و رابط آن بومی است.
+**سرورهای شما، قوانین شما، در یک پنجرهٔ منظم.** قارچ ابزارهای اتصال، مدیریت اشتراک، بررسی پینگ و تنظیم شبکه را در یک پنجرهٔ ثابت ۴۲۰ × ۷۶۰ با تم روشن و تاریک در دسترس قرار می‌دهد. نسخهٔ ویندوز با C99 و رابط مک با SwiftUI ساخته شده است.
 
 ## دانلود قارچ
 
 | سیستم‌عامل | وضعیت | دریافت |
 | --- | --- | --- |
-| ویندوز x64 | نصب‌کننده منتشر شده است | [آخرین نسخهٔ پایدار](https://github.com/parsico/Qarch/releases/latest) |
-| macOS | هنوز پشتیبانی نمی‌شود | خروجی مک منتشر نشده است |
+| ویندوز x64 | نصب‌کننده منتشر شده است | [نصب‌کننده](https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe) |
+| macOS 13+ | Apple Silicon و Intel | [دانلود ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip) · [راهنمای نصب](https://github.com/parsico/Qarch/releases/tag/v1.1.1-macos.6) |
 
 نصب‌کنندهٔ ویندوز وابستگی‌های اجرایی را همراه دارد. **برای اتصال باید کانفیگ یا اشتراک خودتان را وارد کنید.** قارچ سرویس فروش VPN یا ارائه‌دهندهٔ سرور رایگان نیست.
 
@@ -59,7 +59,7 @@
 
 ## شروع کار
 
-۱. نصب‌کنندهٔ Windows x64 را از [صفحهٔ انتشارها](https://github.com/parsico/Qarch/releases/latest) دریافت و نصب کنید.
+۱. نصب‌کنندهٔ Windows x64 را از [صفحهٔ انتشارها](https://github.com/parsico/Qarch/releases/tag/v1.1.0) دریافت و نصب کنید.
 
 ۲. در **Profiles** لینک سرور یا اشتراک خود را وارد کنید.
 
@@ -105,7 +105,7 @@ powershell -File scripts/build_installer.ps1
 
 **نسخهٔ مک کجاست؟**
 
-هنوز منتشر نشده است. بخش‌های شبکه، IPC و مدیریت دسترسی برنامه به ویندوز وابسته‌اند و برای مک باید منتقل شوند.
+فایل ZIP را باز کنید و Qarch را به Applications ببرید. در Profiles لینک سرور یا اشتراک خود را وارد کنید و برای اشتراک Sync را بزنید. در صفحهٔ اتصال بین Local، System Proxy و TUN VPN انتخاب کنید. پیش از فعال کردن TUN، سایر VPNها را قطع کنید. نسخهٔ مک امضای محلی دارد و تأیید رسمی اپل و Kill Switch ندارد.
 
 **آیا آپدیت خودکار نصب می‌شود؟**
 

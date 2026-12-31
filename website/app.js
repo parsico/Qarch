@@ -31,12 +31,12 @@ async function loadRelease() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 6000);
   try {
-    const response = await fetch('https://api.github.com/repos/parsico/Qarch/releases/latest', {
+    const response = await fetch('https://api.github.com/repos/parsico/Qarch/releases?per_page=30', {
       signal: controller.signal, headers: { Accept: 'application/vnd.github+json' }
     });
     if (!response.ok) return;
-    const release = await response.json();
-    if (release.draft || release.prerelease) return;
+    const release = (await response.json()).find(r => !r.draft && !r.prerelease && r.assets?.some(a => /setup.*\.exe$/i.test(a.name)));
+    if (!release) return;
     const version = typeof release.tag_name === 'string' ? release.tag_name.slice(0, 30) : '';
     if (version) document.querySelector('#release-version').textContent = version + ' · Windows x64';
     const installer = (release.assets || []).find(asset => /setup.*\.exe$/i.test(asset.name));

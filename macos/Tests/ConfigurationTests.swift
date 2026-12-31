@@ -7,7 +7,8 @@ final class ConfigurationTests: XCTestCase {
   XCTAssertEqual(profiles.count,1); XCTAssertEqual(profiles[0].name,"Example")
   XCTAssertTrue(profiles[0].supported)
   var preferences = Preferences(); preferences.bypassDomains = "example.org\nexample.net"; preferences.bypassIPs = "192.0.2.0/24"
-  let data = try Configuration.build(profile:profiles[0],preferences:preferences)
+  XCTAssertTrue(profiles[0].usesXray)
+  let data = try Configuration.build(profile:profiles[0],preferences:preferences,bridge:XrayBridge(port:31001))
   let config = try XCTUnwrap(JSONSerialization.jsonObject(with:data) as? [String:Any])
   let inbound = try XCTUnwrap((config["inbounds"] as? [[String:Any]])?.first)
   XCTAssertEqual(inbound["listen"] as? String,"127.0.0.1")

@@ -2,10 +2,10 @@
 
 <h1 align="center">Qarch - Proxy &amp; TUN Client</h1>
 
-<p align="center">A native C99 desktop client for managing proxy profiles, tunnel connections and network rules in one compact interface.</p>
+<p align="center">A native Windows and macOS client for managing proxy profiles, tunnel connections and network rules in one compact interface.</p>
 
 <p align="center">
-<a href="https://github.com/parsico/Qarch/releases/latest">Download for Windows</a> ·
+<a href="https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe">Download for Windows</a> · <a href="https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip">Download for macOS</a> ·
 <a href="README.fa.md">راهنمای فارسی</a> ·
 <a href="https://github.com/parsico/Qarch/issues">Report an issue</a>
 </p>
@@ -26,8 +26,8 @@
 
 | Platform | Availability | Download |
 | --- | --- | --- |
-| Windows x64 | Installer available | [Latest stable release](https://github.com/parsico/Qarch/releases/latest) |
-| macOS 13+ | Native preview | [Build and usage](macos/README.md) |
+| Windows x64 | Installer available | [Windows installer](https://github.com/parsico/Qarch/releases/download/v1.1.0/QarchDesktop-Setup-1.1.0.exe) |
+| macOS 13+ | Apple Silicon + Intel | [Universal ZIP](https://github.com/parsico/Qarch/releases/download/v1.1.1-macos.6/Qarch-macOS-universal-1.1.1-macos.6.zip) · [Setup and limitations](https://github.com/parsico/Qarch/releases/tag/v1.1.1-macos.6) |
 
 The Windows installer bundles the runtime dependencies. Qarch is a client: **bring your own server configuration or subscription**. It does not include a VPN service or free servers.
 
@@ -65,7 +65,7 @@ These images are rendered by Qarch's own UI renderer using bundled demo profiles
 
 ## Get started
 
-1. Download the Windows x64 installer from [Releases](https://github.com/parsico/Qarch/releases/latest) and install Qarch.
+1. Download the Windows x64 installer from [Releases](https://github.com/parsico/Qarch/releases/tag/v1.1.0) and install Qarch.
 2. Open **Profiles** and import your own server link or subscription.
 3. Choose the appropriate **System Proxy** or **TUN** mode for your setup.
 4. Click a server row to connect. Click that connected row again to disconnect.
@@ -120,11 +120,11 @@ No. Supply your own compatible server configuration or subscription.
 
 **Is there a Mac version?**
 
-The [macOS preview](macos/README.md) supports Apple Silicon and Intel Macs in proxy mode. The preview is ad-hoc signed and has no Apple notarization.
+[Qarch for macOS](macos/README.md) supports Local, System Proxy and TUN VPN on macOS 13+. The app is ad-hoc signed and has no Apple notarization or kill switch.
 
 **Does the compact layout mean this is a mobile app?**
 
-No. Qarch is a native Windows desktop application with a fixed mobile-sized window.
+Qarch runs on Windows and macOS desktops.
 
 **Are updates installed automatically?**
 

@@ -69,6 +69,7 @@ bool qconfig_build_batch_test(
 bool qconfig_build_dns_probe(const QAppData *app, char **out_json);
 
 /* Format a single profile's outbound/endpoint JSON (caller frees with free()). */
+char *qconfig_build_xray_json(const QProfile *p);
 char *qconfig_build_profile_outbound_json(const QProfile *p);
 
 /* Rewrite the TUN inbound's IPv4 address array inside generated sing-box JSON (caller frees *out_json). */

@@ -31,9 +31,14 @@ NATIVE=$(uname -m)
 export QARCH_TEST_CORE_PATH="$WORK/$NATIVE/QarchCore"
 swift test --scratch-path "$WORK/tests"
 APP="$OUT/Qarch.app"
+# Local installs can link dist/macos/Qarch.app to the running application.
+if [[ -L "$APP" ]]; then
+  APP="$WORK/Qarch.app"
+fi
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Helpers" "$APP/Contents/Resources/Licenses"
 lipo -create "$WORK/arm64/Qarch" "$WORK/x86_64/Qarch" -output "$APP/Contents/MacOS/Qarch"
 lipo -create "$WORK/arm64/QarchCore" "$WORK/x86_64/QarchCore" -output "$APP/Contents/Helpers/QarchCore"
+bash macos/xray.sh "$WORK/xray-26.12.22" "$APP"
 cp macos/Info.plist "$APP/Contents/Info.plist"
 cp resources/qarch_brand.svg resources/qarch_globe.svg resources/qarch_world.svg "$APP/Contents/Resources/"
 cp -R assets/iconsax "$APP/Contents/Resources/iconsax"
@@ -54,7 +59,9 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$WORK/Qarch.iconset" -o "$APP/Contents/Resources/Qarch.icns"
 codesign --force --sign - "$APP/Contents/Helpers/QarchCore"
-codesign --force --deep --sign - "$APP"
+HASH=$(shasum -a 256 "$APP/Contents/Helpers/QarchCore" | awk '{print $1}')
+/usr/bin/plutil -insert QarchCoreSHA256 -string "$HASH" "$APP/Contents/Info.plist"
+codesign --force --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 verify_universal() {
   local arch archs
@@ -66,11 +73,12 @@ verify_universal() {
     fi
   done
 }
+verify_universal "$APP/Contents/Helpers/xray"
 verify_universal "$APP/Contents/MacOS/Qarch"
 verify_universal "$APP/Contents/Helpers/QarchCore"
 "$APP/Contents/Helpers/QarchCore" --version
 "$APP/Contents/MacOS/Qarch" --snapshot "$WORK/previews"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUT/Qarch-macOS-universal-1.1.1-preview.1.zip"
+ditto -c -k --sequesterRsrc --keepParent "$APP" "$OUT/Qarch-macOS-universal-1.1.1-macos.6.zip"
 ditto -c -k --keepParent "$WORK/previews" "$OUT/Qarch-macOS-preview-images.zip"
 cp "$WORK/previews/macOS-dark-0.png" "$OUT/Qarch-macOS-preview.png"
 (cd "$OUT" && shasum -a 256 *.zip *.tar.gz > SHA256SUMS-macOS.txt)

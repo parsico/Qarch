@@ -1914,6 +1914,16 @@ int qlink_parse_batch(
             if (line[0] && line[0] != '#' && strncmp(line, "//", 2) != 0) {
                 QProfile p;
                 char err_tmp[128] = "";
+#ifdef __APPLE__
+                /* Ignore web links in decoded subscription lists. */
+                if (q_starts_with_ci(line, "http://") || q_starts_with_ci(line, "https://")) {
+                    size_t size = strlen(line) + 1;
+                    char *url = malloc(size);
+                    bool feed = url && qlink_subscription_url(line, url, size);
+                    free(url);
+                    if (feed) { line = nl; continue; }
+                }
+#endif
                 if (qlink_parse_single(line, &p, err_tmp, sizeof(err_tmp))) {
                     if (append_profile_item(out_arr, out_count, &cap, &p, group_id)) added++;
                 }

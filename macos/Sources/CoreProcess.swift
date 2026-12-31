@@ -30,6 +30,7 @@ func command(_ executable: String, _ arguments: [String], input: Data? = nil) as
  func start(_ config: Data) async throws {
   guard process == nil else { throw QarchError("A connection is already active") }
   try Disk.write(config,to:"session.json")
+  defer { try? FileManager.default.removeItem(at:Disk.directory.appendingPathComponent("session.json")) }
   let path = Disk.directory.appendingPathComponent("session.json").path
   _ = try await command(executable.path,["check","--config",path])
   let task = Process(), stdin = Pipe(), stdout = Pipe()

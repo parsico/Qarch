@@ -5,6 +5,15 @@
 #include <stdlib.h>
 #include <string.h>
 
+int qm_is_subscription(const char *text) {
+ if (!text) return 0;
+ size_t n = strlen(text) + 1;
+ char *url = malloc(n);
+ int result = url && qlink_subscription_url(text, url, n);
+ free(url);
+ return result;
+}
+
 char *qm_import(const char *text) {
  QJsonVal *root = qj_obj(), *items = qj_arr();
  QProfile *profiles = NULL;
@@ -17,7 +26,8 @@ char *qm_import(const char *text) {
   for (int i=0; i<count; i++) {
    QProfile *p = &profiles[i];
    QJsonVal *item = qj_obj();
-   char *outbound = qconfig_build_profile_outbound_json(p);
+   char *outbound = p->plugin[0] ? NULL : qconfig_build_xray_json(p);
+   if (!outbound) outbound = qconfig_build_profile_outbound_json(p);
    char *link = qprofile_export_link(p);
    qj_obj_set_str(item, "name", p->name[0] ? p->name : p->server);
    qj_obj_set_str(item, "host", p->server);
@@ -25,7 +35,7 @@ char *qm_import(const char *text) {
    qj_obj_set_str(item, "proto", qproto_short(p->proto));
    qj_obj_set_str(item, "link", link ? link : (p->custom_json ? p->custom_json : ""));
    qj_obj_set_str(item, "outbound", outbound ? outbound : "");
-   qj_obj_set_bool(item, "supported", outbound && !qprofile_needs_xray(p));
+   qj_obj_set_bool(item, "supported", outbound != NULL);
    qj_arr_add(items, item);
    free(link); free(outbound); qprofile_free(p);
   }

@@ -2284,6 +2284,14 @@ bool qconfig_build_dns_probe(const QAppData *app, char **out_json) {
     return *out_json != NULL;
 }
 
+char *qconfig_build_xray_json(const QProfile *p) {
+    QJsonVal *node = build_xray_outbound(p, "proxy", NULL, 0);
+    if (!node) return NULL;
+    char *json = qj_stringify(node, true);
+    qj_free(node);
+    return json;
+}
+
 char *qconfig_build_profile_outbound_json(const QProfile *p) {
     if (!p) return NULL;
     char err[256] = "";
